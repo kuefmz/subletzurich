@@ -7,7 +7,7 @@ const { live, domain, name, formEndpoint, gtm, operator, prices } = config;
 const base = `https://${domain}/`;
 
 if (live) {
-  const missing = Object.entries({ formEndpoint, ...operator }).filter(([, value]) => !value).map(([key]) => key);
+  const missing = Object.entries({ formEndpoint, name: operator.name, email: operator.email }).filter(([, value]) => !value).map(([key]) => key);
   if (missing.length) throw new Error(`Fill these in config.json before going live: ${missing.join(", ")}`);
 }
 
@@ -88,6 +88,8 @@ for (const lang of ["en", "de"]) {
   const t = content[lang];
   const other = content[lang === "en" ? "de" : "en"];
   const shown = Object.fromEntries(Object.entries(operator).map(([key, value]) => [key, esc(value || `(${t.legal.missing})`)]));
+  // The postal address is optional: empty lines are left out.
+  shown.lines = [operator.name || `(${t.legal.missing})`, operator.street, operator.postcodeTown].filter(Boolean).map(esc).join("<br>");
   page(lang, t.home, other.home, {
     title: t.title, description: t.description, main: home(lang),
     data: { "@context": "https://schema.org", "@type": "Service", name, url: url(t.home), description: t.description, areaServed: "Zürich", offers: Object.entries(t.packs).map(([id, [title]]) => ({ "@type": "Offer", name: title, price: prices[id], priceCurrency: "CHF" })) },

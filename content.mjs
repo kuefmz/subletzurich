@@ -37,12 +37,12 @@ export const content = {
     consent: { text: "May I use Google Analytics cookies to see how this site is used?", yes: "Allow", no: "Decline", settings: "Cookie settings" },
     foot: "General information, not legal advice.", back: "Need a hand with this?",
     legal: { file: "legal.html", title: "Legal and privacy", missing: "To be added before launch",
-      body: (o, name, domain) => `<h2>Who runs this site</h2><p>${o.name}<br>${o.street}<br>${o.postcodeTown}<br>Email: ${o.email}</p>
+      body: (o, name, domain) => `<h2>Who runs this site</h2><p>${o.lines}<br>Email: <a href="mailto:${o.email}">${o.email}</a></p>
 <h2>Privacy</h2><p>${o.name} is responsible for the personal data collected on ${domain}.</p>
 <h3>What is collected and why</h3><p>When you send a request, I receive the details you enter in the form. I use them to answer you, prepare an offer and carry out the service. I do not sell them or use them for advertising.</p>
 <h3>Who processes it</h3><p>Requests are stored in Google Sheets and sent to my inbox by Google. The website is hosted by GitHub, which records technical data such as your IP address. Both companies may process data outside Switzerland, including in the United States.</p>
 <h3>How long it is kept</h3><p>If we do not work together, I delete your request within 12 months. If we do, I keep what the law requires for business records.</p>
-<h3>Your rights</h3><p>You can ask for a copy of your data, or ask me to correct or delete it, by writing to the address above.</p>
+<h3>Your rights</h3><p>You can ask for a copy of your data, or ask me to correct or delete it, by writing to the email address above.</p>
 <h3>Cookies</h3><p>If you allow it, Google Tag Manager and Google Analytics load and set cookies, so I can see how many people visit, which pages they read and whether a request was sent. Google receives technical data such as your IP address, device type and the page you came from. What you type into the form is not sent to Analytics. Nothing from Google Analytics loads until you agree. Your choice is saved in your browser, and you can change it at any time with “Cookie settings” at the bottom of each page.</p>` },
   },
   de: {
@@ -82,12 +82,12 @@ export const content = {
     consent: { text: "Darf ich mit Cookies von Google Analytics messen, wie diese Website genutzt wird?", yes: "Erlauben", no: "Ablehnen", settings: "Cookie-Einstellungen" },
     foot: "Allgemeine Informationen, keine Rechtsberatung.", back: "Soll ich Ihnen das abnehmen?",
     legal: { file: "impressum.html", title: "Impressum und Datenschutz", missing: "Wird vor dem Start ergänzt",
-      body: (o, name, domain) => `<h2>Wer diese Website betreibt</h2><p>${o.name}<br>${o.street}<br>${o.postcodeTown}<br>E-Mail: ${o.email}</p>
+      body: (o, name, domain) => `<h2>Wer diese Website betreibt</h2><p>${o.lines}<br>E-Mail: <a href="mailto:${o.email}">${o.email}</a></p>
 <h2>Datenschutz</h2><p>Verantwortlich für die Personendaten, die auf ${domain} erhoben werden, ist ${o.name}.</p>
 <h3>Was erhoben wird und wozu</h3><p>Wenn Sie eine Anfrage senden, erhalte ich die Angaben aus dem Formular. Ich brauche sie, um zu antworten, ein Angebot zu machen und den Auftrag auszuführen. Ich verkaufe sie nicht und nutze sie nicht für Werbung.</p>
 <h3>Wer die Daten bearbeitet</h3><p>Anfragen werden in Google Sheets gespeichert und von Google an mein Postfach gesendet. Die Website liegt bei GitHub. GitHub erfasst technische Daten wie Ihre IP-Adresse. Beide Firmen können Daten ausserhalb der Schweiz bearbeiten, auch in den USA.</p>
 <h3>Wie lange sie bleiben</h3><p>Kommt kein Auftrag zustande, lösche ich Ihre Anfrage innert 12 Monaten. Sonst bewahre ich auf, was für Geschäftsunterlagen gesetzlich verlangt ist.</p>
-<h3>Ihre Rechte</h3><p>Sie können unter der obigen Adresse eine Kopie Ihrer Daten verlangen oder sie berichtigen oder löschen lassen.</p>
+<h3>Ihre Rechte</h3><p>Sie können per E-Mail an die obige Adresse eine Kopie Ihrer Daten verlangen oder sie berichtigen oder löschen lassen.</p>
 <h3>Cookies</h3><p>Wenn Sie zustimmen, werden Google Tag Manager und Google Analytics geladen und setzen Cookies. So sehe ich, wie viele Personen die Website besuchen, welche Seiten sie lesen und ob eine Anfrage gesendet wurde. Google erhält technische Daten wie Ihre IP-Adresse, den Gerätetyp und die Seite, von der Sie kommen. Ihre Eingaben im Formular gehen nicht an Analytics. Ohne Ihre Zustimmung wird nichts von Google Analytics geladen. Ihre Wahl wird in Ihrem Browser gespeichert. Sie können sie jederzeit unten auf jeder Seite unter «Cookie-Einstellungen» ändern.</p>` },
   },
 };

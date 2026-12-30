@@ -1,9 +1,9 @@
 {
-  "live": false,
+  "live": true,
   "domain": "subletzurich.ch",
   "name": "Sublet Zurich",
   "formEndpoint": "https://script.google.com/macros/s/AKfycbyko6jyyx9l-54t-bxcbbV6DxoE8UJZR2V9yIjLxJynKECgBzONLF9UJWbjb8ApRD2E/exec",
   "gtm": "GTM-MHTH3CJB",
-  "operator": { "name": "", "street": "", "postcodeTown": "", "email": "jenifer.ciuciu-kiss@websiteli.ch" },
+  "operator": { "name": "Jenifer Ciuciu-Kiss", "street": "", "postcodeTown": "", "email": "jenifer.ciuciu-kiss@websiteli.ch" },
   "prices": { "remote": 190, "full": 490 }
 }
