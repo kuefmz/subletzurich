@@ -3,6 +3,8 @@
 // and deploy as a web app (execute as: me, access: anyone). Put the /exec link in config.json
 // as formEndpoint. Notices go to the script owner. To use another inbox, set INBOX under
 // Project Settings > Script properties.
+// Must be set up under "Send mail as" in the script owner's Gmail.
+const SENDER = "jenifer.ciuciu-kiss@websiteli.ch";
 const FIELDS = ["name", "email", "area", "rent", "from", "to", "role", "pack", "note", "language"];
 
 function doPost(e) {
@@ -28,12 +30,10 @@ function doPost(e) {
 
     // The request is already saved, so a failed notice must not make the visitor send it twice.
     try {
-      MailApp.sendEmail({
-        to: PropertiesService.getScriptProperties().getProperty("INBOX") || Session.getEffectiveUser().getEmail(),
-        replyTo: email,
-        subject: "New sublet request: " + area.replace(/\s+/g, " "),
-        body: FIELDS.map((field, i) => field + ": " + row[i]).join("\n"),
-      });
+      const inbox = PropertiesService.getScriptProperties().getProperty("INBOX") || Session.getEffectiveUser().getEmail();
+      const subject = "New sublet request: " + area.replace(/\s+/g, " ");
+      const text = FIELDS.map((field, i) => field + ": " + row[i]).join("\n");
+      GmailApp.sendEmail(inbox, subject, text, { from: SENDER, name: "Sublet Zurich", replyTo: email });
     } catch (error) {
       console.error("Saved, but the email notice failed: " + error);
     }
