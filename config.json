@@ -1,0 +1,9 @@
+{
+  "live": false,
+  "domain": "subletzurich.ch",
+  "name": "Sublet Zurich",
+  "formEndpoint": "",
+  "gtm": "GTM-MHTH3CJB",
+  "operator": { "name": "", "street": "", "postcodeTown": "", "email": "" },
+  "prices": { "remote": 190, "full": 490 }
+}
