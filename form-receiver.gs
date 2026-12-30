@@ -1,7 +1,8 @@
 // Google Apps Script: saves each website request to a sheet and emails a notice.
-// Setup: create a Google Sheet, open Extensions > Apps Script, paste this file,
-// set INBOX under Project Settings > Script properties, then deploy as a web app
-// (execute as: me, access: anyone). Put the /exec link in config.json as formEndpoint.
+// Setup: create a Google Sheet, open Extensions > Apps Script, paste this file
+// and deploy as a web app (execute as: me, access: anyone). Put the /exec link in config.json
+// as formEndpoint. Notices go to the script owner. To use another inbox, set INBOX under
+// Project Settings > Script properties.
 const FIELDS = ["name", "email", "area", "rent", "from", "to", "role", "pack", "note", "language"];
 
 function doPost(e) {
@@ -28,7 +29,7 @@ function doPost(e) {
     // The request is already saved, so a failed notice must not make the visitor send it twice.
     try {
       MailApp.sendEmail({
-        to: PropertiesService.getScriptProperties().getProperty("INBOX"),
+        to: PropertiesService.getScriptProperties().getProperty("INBOX") || Session.getEffectiveUser().getEmail(),
         replyTo: email,
         subject: "New sublet request: " + area.replace(/\s+/g, " "),
         body: FIELDS.map((field, i) => field + ": " + row[i]).join("\n"),
