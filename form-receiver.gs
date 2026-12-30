@@ -47,3 +47,8 @@ function doPost(e) {
 function reply_(ok) {
   return ContentService.createTextOutput(JSON.stringify({ ok })).setMimeType(ContentService.MimeType.JSON);
 }
+
+// Run once in the editor to grant permissions and list the allowed sender addresses.
+function checkSetup() {
+  console.log(GmailApp.getAliases());
+}
